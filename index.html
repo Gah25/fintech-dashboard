@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!--  META BÁSICOS  -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fintech - Dashboard</title>
+
+    <!--  TAILWIND VIA CDN  -->
+    <!-- Esta única linha traz todo o Tailwind. Sem npm, sem build. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!--  NOSSO CSS PRÓPRIO  -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-gray-100 font-sans">
+
+    <!--  LAYOUT PRINCIPAL  -->
+    <!-- "flex" coloca menu lateral e conteúdo lado a lado em desktop. -->
+    <!-- "flex-col md:flex-row" = empilha no mobile, lado a lado em telas médias+. -->
+    <div class="flex flex-col md:flex-row min-h-screen">
+
+        <!--  MENU LATERAL (SIDEBAR)  -->
+        <aside class="bg-slate-800 text-white w-full md:w-64 md:min-h-screen p-6">
+            <h1 class="text-2xl font-bold mb-8 hidden md:block">Fintech</h1>
+
+            <nav>
+                <ul class="flex md:flex-col gap-2 overflow-x-auto">
+                    <li><a href="#" class="flex items-center gap-3 p-3 rounded-lg bg-slate-700 whitespace-nowrap">🏠 <span>Dashboard</span></a></li>
+                    <li><a href="#" class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-700 whitespace-nowrap">💵 <span>Transações</span></a></li>
+                    <li><a href="#" class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-700 whitespace-nowrap">💲 <span>Extrato</span></a></li>
+                    <li><a href="#" class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-700 whitespace-nowrap">📊 <span>Orçamento</span></a></li>
+                    <li><a href="#" class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-700 whitespace-nowrap">📋 <span>Relatórios</span></a></li>
+                    <li><a href="#" class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-700 whitespace-nowrap">⚙️ <span>Configuração</span></a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!--  ÁREA PRINCIPAL  -->
+        <main class="flex-1 flex flex-col">
+
+            <!-- BARRA SUPERIOR -->
+            <header class="bg-white border-b px-6 py-4 flex items-center justify-between gap-4">
+                <input type="text" placeholder="🔍 Buscar..."
+                    class="flex-1 max-w-md bg-gray-100 px-4 py-2 rounded-lg outline-none">
+                <div class="flex items-center gap-4">
+                    <span class="text-xl cursor-pointer">🔔</span>
+                    <span class="text-xl cursor-pointer hidden sm:inline">💬</span>
+                    <div class="flex items-center gap-2">
+                        <div class="w-10 h-10 rounded-full bg-gray-300"></div>
+                        <span class="font-semibold hidden sm:inline">Gabriel Lopes Gonzalez</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- CONTEÚDO DA DASHBOARD -->
+            <section class="p-6 flex-1">
+
+                <!-- TÍTULO + BOTÃO -->
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+                    <h2 class="text-3xl font-bold">Resumo do Mês</h2>
+                    <button class="bg-green-500 hover:bg-green-600 text-white font-semibold px-5 py-3 rounded-lg">
+                        + Registrar Gastos
+                    </button>
+                </div>
+
+                <!-- 3 CARDS DE RESUMO -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+
+                    <!-- Card 1 -->
+                    <div class="bg-white rounded-xl p-5 shadow">
+                        <p class="text-gray-600 font-semibold">Saldo Disponível</p>
+                        <p class="text-2xl font-bold mt-1">R$ 1.000.000,00</p>
+                        <p class="text-sm text-gray-400 mt-1">Saldo Disponível</p>
+                        <!-- Mini gráfico de barras (CSS puro) -->
+                        <div class="flex items-end gap-1 h-16 mt-4">
+                            <div class="bar bar-blue" style="height:30%"></div>
+                            <div class="bar bar-blue" style="height:50%"></div>
+                            <div class="bar bar-blue" style="height:70%"></div>
+                            <div class="bar bar-blue" style="height:55%"></div>
+                            <div class="bar bar-blue" style="height:65%"></div>
+                            <div class="bar bar-blue" style="height:60%"></div>
+                            <div class="bar bar-blue" style="height:85%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="bg-white rounded-xl p-5 shadow">
+                        <p class="text-gray-600 font-semibold">Total de Gastos</p>
+                        <p class="text-2xl font-bold mt-1">R$ 168.947</p>
+                        <p class="text-sm text-gray-400 mt-1">Total de Gastos</p>
+                        <div class="flex items-end gap-1 h-16 mt-4">
+                            <div class="bar bar-orange" style="height:20%"></div>
+                            <div class="bar bar-orange" style="height:45%"></div>
+                            <div class="bar bar-orange" style="height:70%"></div>
+                            <div class="bar bar-orange" style="height:30%"></div>
+                            <div class="bar bar-orange" style="height:25%"></div>
+                            <div class="bar bar-orange" style="height:50%"></div>
+                            <div class="bar bar-orange" style="height:55%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="bg-white rounded-xl p-5 shadow">
+                        <p class="text-gray-600 font-semibold">Orçamento Restante</p>
+                        <p class="text-2xl font-bold mt-1">R$ 31.053</p>
+                        <p class="text-sm font-bold text-green-600">15,5%</p>
+                        <div class="flex items-end gap-1 h-16 mt-4">
+                            <div class="bar bar-green" style="height:40%"></div>
+                            <div class="bar bar-green" style="height:35%"></div>
+                            <div class="bar bar-green" style="height:50%"></div>
+                            <div class="bar bar-green" style="height:30%"></div>
+                            <div class="bar bar-green" style="height:60%"></div>
+                            <div class="bar bar-green" style="height:45%"></div>
+                            <div class="bar bar-green" style="height:55%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TABELA DE HISTÓRICO -->
+                <div class="bg-white rounded-xl shadow p-5">
+                    <h3 class="text-2xl font-bold mb-4">Histórico Rápido</h3>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead class="border-b">
+                                <tr class="text-gray-600">
+                                    <th class="py-3 pr-4">Data</th>
+                                    <th class="py-3 pr-4">Categoria</th>
+                                    <th class="py-3 pr-4">Descrição</th>
+                                    <th class="py-3 pr-4 text-right">Valor</th>
+                                    <th class="py-3 text-right">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b">
+                                    <td class="py-3 pr-4">14/04/2026</td>
+                                    <td class="py-3 pr-4">Alimentação</td>
+                                    <td class="py-3 pr-4 text-gray-400">----------</td>
+                                    <td class="py-3 pr-4 text-right text-red-500 font-semibold">R$ 35,00</td>
+                                    <td class="py-3 text-right">R$ 35,00</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="py-3 pr-4">15/04/2026</td>
+                                    <td class="py-3 pr-4">Lazer</td>
+                                    <td class="py-3 pr-4 text-gray-400">----------</td>
+                                    <td class="py-3 pr-4 text-right text-red-500 font-semibold">R$ 435,00</td>
+                                    <td class="py-3 text-right">R$ 435,00</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="py-3 pr-4">16/04/2026</td>
+                                    <td class="py-3 pr-4">Mercado</td>
+                                    <td class="py-3 pr-4 text-gray-400">----------</td>
+                                    <td class="py-3 pr-4 text-right text-red-500 font-semibold">R$ 3.250,00</td>
+                                    <td class="py-3 text-right">R$ 3.250,00</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="py-3 pr-4">16/04/2026</td>
+                                    <td class="py-3 pr-4">Alimentação</td>
+                                    <td class="py-3 pr-4 text-gray-400">----------</td>
+                                    <td class="py-3 pr-4 text-right text-red-500 font-semibold">R$ 76,00</td>
+                                    <td class="py-3 text-right">R$ 76,00</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 pr-4">17/04/2026</td>
+                                    <td class="py-3 pr-4">Alimentação</td>
+                                    <td class="py-3 pr-4 text-gray-400">----------</td>
+                                    <td class="py-3 pr-4 text-right text-red-500 font-semibold">R$ 62,00</td>
+                                    <td class="py-3 text-right">R$ 62,00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>

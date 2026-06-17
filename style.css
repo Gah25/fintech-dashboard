@@ -1,0 +1,17 @@
+.bar {
+    flex: 1;
+    border-radius: 4px 4px 0 0;
+    min-width: 6px;
+}
+
+.bar-blue {
+    background-color: #2563eb;
+}
+
+.bar-orange {
+    background-color: #ea580c;
+}
+
+.bar-green {
+    background-color: #16a34a;
+}
